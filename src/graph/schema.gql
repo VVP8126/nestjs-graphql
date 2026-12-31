@@ -2,8 +2,31 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type AuthModel {
+  accessToken: String!
+}
+
+input LoginInput {
+  mail: String!
+  pass: String!
+}
+
+type Mutation {
+  login(data: LoginInput!): AuthModel!
+  logout: Boolean!
+  refresh: AuthModel!
+  register(data: RegisterInput!): AuthModel!
+}
+
 type Query {
   getUsers: [UserModel!]!
+  test: String!
+}
+
+input RegisterInput {
+  mail: String!
+  name: String!
+  pass: String!
 }
 
 type UserModel {
