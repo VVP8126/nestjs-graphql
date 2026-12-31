@@ -40,12 +40,23 @@ enum Role {
   USER
 }
 
+"""Model of User"""
 type UserModel {
   createdAt: DateTime!
+
+  """User email (use valid notation)"""
   email: String!
+
+  """ID of the User in a DB"""
   id: ID!
+
+  """User name"""
   name: String!
+
+  """User password"""
   password: String!
-  role: Role!
+
+  """Role in system"""
+  role: Role
   updatedAt: DateTime!
 }

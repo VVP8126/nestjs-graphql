@@ -9,7 +9,7 @@ import { LoginInput } from './inputs/login.input.js';
 export class AuthResolver {
   constructor(private readonly authService: AuthService) {}
 
-  @Query(() => String)
+  @Query(() => String, { description: 'Just test for request access' })
   test(@Context() context: GqlContent) {
     console.log(context.req);
     return 'Request logged !';
@@ -19,7 +19,7 @@ export class AuthResolver {
   // add setting "qraphiql:credentials" with value: "include"
   // in Local Storage via <Cntr>+<Shift>+<i>
 
-  @Mutation(() => AuthModel)
+  @Mutation(() => AuthModel, { description: 'New user registration' })
   async register(
     @Context() context: GqlContent,
     @Args('data') input: RegisterInput,
@@ -27,17 +27,23 @@ export class AuthResolver {
     return this.authService.register(context.res, input);
   }
 
-  @Mutation(() => AuthModel)
+  @Mutation(() => AuthModel, {
+    description: 'User login. Returns access token',
+  })
   async login(@Context() context: GqlContent, @Args('data') input: LoginInput) {
     return this.authService.login(context.res, input);
   }
 
-  @Mutation(() => AuthModel)
+  @Mutation(() => AuthModel, {
+    description: 'Refreshes access token from cookie',
+  })
   async refresh(@Context() context: GqlContent) {
     return this.authService.refresh(context.req, context.res);
   }
 
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description: 'User logout, removes removeToken in cookies',
+  })
   async logout(@Context() context: GqlContent) {
     return this.authService.logout(context.res);
   }

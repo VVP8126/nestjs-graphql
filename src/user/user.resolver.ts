@@ -10,13 +10,17 @@ export class UserResolver {
   constructor(private readonly userService: UserService) {}
 
   @Authorization()
-  @Query(() => UserModel)
+  @Query(() => UserModel, {
+    description: 'Available only for authorized users. Bearer token is needed',
+  })
   getUser(@Authorized() user: User) {
     return user;
   }
 
   @Authorization(Role.ADMIN)
-  @Query(() => [UserModel])
+  @Query(() => [UserModel], {
+    description: 'Available only for ADMIN. Bearer token is needed',
+  })
   async getUsers() {
     return await this.userService.findAll();
   }
